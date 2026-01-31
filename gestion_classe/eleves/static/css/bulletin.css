@@ -1,0 +1,87 @@
+/* CSS spécifique pour les bulletins imprimables */
+
+.bulletin-container {
+    background: white;
+    padding: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.bulletin-container h2,
+.bulletin-container h4,
+.bulletin-container h5 {
+    color: #333;
+}
+
+/* Styles pour l'impression */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    .bulletin-container {
+        padding: 20px;
+    }
+    
+    body {
+        background: white;
+    }
+    
+    .navbar {
+        display: none;
+    }
+    
+    /* Forcer les couleurs à l'impression */
+    .table-primary {
+        background-color: #cfe2ff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    .table-secondary {
+        background-color: #e2e3e5 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    .table-success {
+        background-color: #d1e7dd !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    .text-success {
+        color: #198754 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    .text-danger {
+        color: #dc3545 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    /* Éviter les sauts de page à l'intérieur des tableaux */
+    table {
+        page-break-inside: avoid;
+    }
+    tr {
+        page-break-inside: avoid;
+    }
+    /* Ajoute ceci à la fin de ton fichier CSS pour forcer les lignes noires */
+.bulletin-container table, 
+.bulletin-container th, 
+.bulletin-container td {
+    border: 1px solid #000 !important; /* Force une ligne noire de 1 pixel */
+    border-collapse: collapse; /* Empêche les doubles lignes */
+}
+
+@media print {
+    /* Assure que les bordures sont bien noires sur le papier */
+    .table-bordered th,
+    .table-bordered td {
+        border: 1px solid #000 !important;
+    }
+}
+}

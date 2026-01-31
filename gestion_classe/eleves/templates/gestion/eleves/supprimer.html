@@ -1,0 +1,40 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Confirmer la suppression{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5><i class="bi bi-exclamation-triangle"></i> Confirmer la suppression</h5>
+            </div>
+            <div class="card-body">
+                <p class="lead">Voulez-vous vraiment supprimer l'élève <strong>{{ eleve.nom }} {{ eleve.prenom }}</strong> ?</p>
+                
+                <div class="alert alert-warning">
+                    <strong>Matricule :</strong> {{ eleve.matricule }}<br>
+                    <strong>Classe :</strong> {{ eleve.classe|default:"Non assigné" }}
+                </div>
+
+                <div class="alert alert-danger">
+                    <i class="bi bi-exclamation-circle"></i>
+                    <strong>Attention :</strong> Cette action est irréversible. Toutes les notes seront également supprimées.
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'detail_eleve' eleve.pk %}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Annuler
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Confirmer la suppression
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

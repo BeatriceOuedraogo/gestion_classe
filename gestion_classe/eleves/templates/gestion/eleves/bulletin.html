@@ -1,0 +1,133 @@
+
+{% extends 'gestion/base.html' %}
+{% load static %}
+{% block title %}Bulletin {{ trimestre_display }} - {{ eleve.nom }} {{ eleve.prenom }}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/bulletin.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="no-print mb-3">
+    <button onclick="window.print()" class="btn btn-primary">
+        <i class="bi bi-printer"></i> Imprimer le bulletin
+    </button>
+    <a href="{% url 'detail_eleve' eleve.pk %}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Retour
+    </a>
+</div>
+<!-- BULLETIN IMPRIMABLE -->
+<div class="bulletin-container ">
+    <!-- En-tête du bulletin -->
+    <div class="text-center mb-4 border-bottom pb-3">
+        <h2>{{ etablissement.nom|default:"ÉTABLISSEMENT SCOLAIRE" }}</h2>
+        <p class="mb-0">{{ etablissement.adresse|default:"" }}</p>
+        <h4 class="mt-3">BULLETIN DE NOTES</h4>
+        <h5>{{ trimestre_display }}</h5>
+        <p>Année scolaire : {{ annee_scolaire }}</p>
+    </div>
+
+    {% if aucune_note %}
+        <div class="alert alert-warning">
+            <i class="bi bi-exclamation-triangle"></i> 
+            Aucune note enregistrée pour ce trimestre.
+        </div>
+    {% else %}
+        <!-- Informations de l'élève -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <p><strong>Nom et Prénom :</strong> {{ eleve.nom }} {{ eleve.prenom }}</p>
+                <p><strong>Matricule :</strong> {{ eleve.matricule }}</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Classe :</strong> {{ classe.nom }} - {{ classe.get_niveau_display }}</p>
+                <p><strong>Date de naissance :</strong> {{ eleve.date_naissance|date:"d/m/Y" }}</p>
+            </div>
+        </div>
+        <!-- Tableau des notes -->
+        <table class="table table-bordered border-dark">
+            <thead class="table-primary text-center">
+                <tr class="text-center">
+                    <th style="width: 30%;">Matières</th>
+                    <th style="width: 15%;">Coefficient</th>
+                    <th style="width: 25%;">Notes</th>
+                    <th style="width: 15%;">Points</th>
+                    <th style="width: 15%;">Moyenne</th>
+                    
+                </tr>
+            </thead>
+            <tbody>
+                {% for resultat in resultats %}
+                    <tr>
+                        <td class="border">{{ resultat.matiere }}</td>
+                        <td class=" border text-center">{{ resultat.coefficient }}</td>
+                        <td class="border text-center">
+                            {% for note in resultat.notes %}
+                                {{ note }}{% if not forloop.last %} - {% endif %}
+                            {% endfor %}
+                        </td>
+                        <td class="border text-center">{{ resultat.points }}</td>
+                        <td class="border text-center fw-bold">
+                            <span class="{% if resultat.moyenne >= 10 %}text-success{% else %}text-danger{% endif %}">
+                                {{ resultat.moyenne }}
+                            </span>
+                        </td>
+                        
+                    </tr>
+                {% endfor %}
+                <!-- Ligne de total -->
+                
+                <!-- Moyenne générale -->
+                <tr class="table-success">
+                    <td colspan="4" class="text-center"><strong>MOYENNE GÉNÉRALE</strong></td>
+                    <td  class="text-center">
+                        <strong class="fs-5 {% if moyenne_generale >= 10 %}text-success{% else %}text-danger{% endif %}">
+                            {{ moyenne_generale }} / 20
+                        </strong>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+         <!-- Appréciation -->
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="border p-3">
+                    <p><strong>Appréciation du conseil de classe :</strong></p>
+                    <p class="fs-5">
+                        {% if appreciation == "Très bien" %}
+                            <span class="badge bg-success">{{ appreciation }}</span> - Excellent travail ! Continue ainsi.
+                        {% elif appreciation == "Bien" %}
+                            <span class="badge bg-primary">{{ appreciation }}</span> - Bon travail. Continue tes efforts.
+                        {% elif appreciation == "Assez bien" %}
+                            <span class="badge bg-info">{{ appreciation }}</span> - Travail satisfaisant. Peut mieux faire.
+                        {% elif appreciation == "Passable" %}
+                            <span class="badge bg-warning">{{ appreciation }}</span> - Résultats justes. Doit redoubler d'efforts.
+                        {% else %}
+                            <span class="badge bg-danger">{{ appreciation }}</span> - Résultats insuffisants. Fournir plus de travail.
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+         <!-- Signatures -->
+        <div class="row mt-5 pt-4">
+            <div class="col-md-4 text-center">
+                <p>Le Directeur</p>
+                <div style="height: 60px;"></div>
+                <p>_________________</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <p>Le Professeur Principal</p>
+                <div style="height: 60px;"></div>
+                <p>_________________</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <p>Le Parent</p>
+                <div style="height: 60px;"></div>
+                <p>_________________</p>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+
+{% endblock %}

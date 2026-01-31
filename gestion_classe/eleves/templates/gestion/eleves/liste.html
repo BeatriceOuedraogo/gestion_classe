@@ -1,0 +1,71 @@
+
+
+{% extends 'gestion/base.html' %}
+
+{% block title %}Liste des élèves{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Liste des élèves</h1>
+<a href="{% url 'creer_eleve' %}" class="btn btn-success mb-3">
+    ➕ Ajouter un élève
+</a>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Matricule</th>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Classe</th>
+                        <th>Date d'inscription</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for eleve in eleves %}
+                        <tr>
+                            <td>{{ eleve.matricule }}</td>
+                            <td>{{ eleve.nom }}</td>
+                            <td>{{ eleve.prenom }}</td>
+                            <td>
+                                {% if eleve.classe %}
+                                    <a href="{% url 'detail_classe' eleve.classe.pk %}">
+                                        {{ eleve.classe.nom }}
+                                    </a>
+                                {% else %}
+                                    <span class="text-muted">Non assigné</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ eleve.date_inscription|date:"d/m/Y" }}</td>
+                            <td>
+                                
+                                    <a href="{% url 'detail_eleve' eleve.pk %}" class="btn btn-sm btn-info" title="Voir détails">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="{% url 'modifier_eleve' eleve.pk %}" class="btn btn-sm btn-warning" title="Modifier">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a href="{% url 'supprimer_eleve' eleve.pk %}" class="btn btn-sm btn-danger" title="Supprimer">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                              
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">
+                                Aucun élève enregistré. 
+                                <a href="{% url 'creer_eleve' %}">Ajouter un élève</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

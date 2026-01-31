@@ -1,0 +1,74 @@
+
+{% extends 'gestion/base.html' %}
+
+{% block title %}Tableau de bord{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Tableau de bord</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title"><i class="bi bi-people"></i> Élèves</h5>
+                <p class="display-4">{{ total_eleves }}</p>
+                <a href="{% url 'liste_eleves' %}" class="btn btn-light">Voir la liste</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title"><i class="bi bi-book"></i> Classes</h5>
+                <p class="display-4">{{ total_classes }}</p>
+                <a href="{% url 'liste_classes' %}" class="btn btn-light">Voir la liste</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title"><i class="bi bi-person-badge"></i> Professeurs</h5>
+                <p class="display-4">{{ total_professeurs }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title"><i class="bi bi-book"></i> Matieres</h5>
+                <p class="display-4">{{ total_matieres }}</p>
+            </div>
+        </div>
+    </div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5>Accès rapide</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2 d-md-block">
+                    <a href="{% url 'liste_eleves' %}" class="btn btn-primary me-2">
+                        <i class="bi bi-people"></i> Liste des élèves
+                    </a>
+                    <a href="{% url 'liste_classes' %}" class="btn btn-success me-2">
+                        <i class="bi bi-book"></i> Liste des classes
+                    </a>
+                    <a href="{% url 'liste_notes' %}" class="btn btn-info me-2">
+                        <i class="bi bi-clipboard-data"></i> Liste des notes
+                    </a>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+

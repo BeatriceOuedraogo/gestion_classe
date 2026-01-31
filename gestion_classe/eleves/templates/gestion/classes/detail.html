@@ -1,0 +1,118 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}{{ classe.nom }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>{{ classe.nom }} - {{ classe.get_niveau_display }}</h1>
+    <a href="{% url 'liste_classes' %}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Retour
+    </a>
+</div>
+
+<div class="row mb-3">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary">
+            <div class="card-body text-center">
+                <h6>Effectif</h6>
+                <p class="display-6">{{ eleves.count }} / {{ classe.capacite_max }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success">
+            <div class="card-body text-center">
+                <h6>Professeurs</h6>
+                <p class="display-6">{{ professeurs.count }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-info">
+            <div class="card-body text-center">
+                <h6>Matières</h6>
+                <p class="display-6">{{ matieres.count }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5>Liste des élèves</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover">
+                        <thead>
+                            <tr>
+                                <th>Matricule</th>
+                                <th>Nom complet</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for eleve in eleves %}
+                                <tr>
+                                    <td>{{ eleve.matricule }}</td>
+                                    <td>{{ eleve.nom }} {{ eleve.prenom }}</td>
+                                    <td>
+                                        <a href="{% url 'detail_eleve' eleve.pk %}" class="btn btn-sm btn-primary">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted">Aucun élève</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5>Professeurs</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+                    {% for professeur in professeurs %}
+                        <li class="list-group-item d-flex justify-content-between">
+                            {{ professeur.nom }} {{ professeur.prenom }}
+                            <span class="badge bg-primary">{{ professeur.specialite }}</span>
+                        </li>
+                    {% empty %}
+                        <li class="list-group-item text-muted">Aucun professeur</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5>Matières</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+                    {% for matiere in matieres %}
+                        <li class="list-group-item d-flex justify-content-between">
+                            {{ matiere.nom }}
+                            <span class="badge bg-info">Coef. {{ matiere.coefficient }}</span>
+                        </li>
+                    {% empty %}
+                        <li class="list-group-item text-muted">Aucune matière</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

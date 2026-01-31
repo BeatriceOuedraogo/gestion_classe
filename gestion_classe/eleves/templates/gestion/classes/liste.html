@@ -1,0 +1,62 @@
+
+
+
+{% extends 'gestion/base.html' %}
+
+{% block title %}Liste des classes{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Liste des classes</h1>
+<div class="d-flex justify-content-end mb-3">
+    <a href="{% url 'creer_classe' %}" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i>  Créer une classe
+    </a>
+</div>
+<div class="row">
+    {% for classe in classes %}
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">{{ classe.nom }}</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Niveau:</strong> {{ classe.get_niveau_display }}</p>
+                    <p><strong>Année:</strong> {{ classe.annee_scolaire }}</p>
+                    <p><strong>Établissement:</strong> {{ classe.etablissement }}</p>
+                    
+                    <p>
+                        <strong>Effectif:</strong> 
+                        <span class="badge bg-primary">
+                            {{ classe.get_effectif }} / {{ classe.capacite_max }}
+                        </span>
+                        
+                    </p>
+                </div>
+                <div class="card-footer gap-2">
+                    <a href="{% url 'detail_classe' classe.pk %}" class="btn btn-sm btn-primary">
+                        <i class="bi bi-eye"></i> Détails
+                    </a>
+                    
+                    <a href="{% url 'modifier_classe' classe.pk %}" class="btn btn-sm btn-warning">
+                        <i class="bi bi-pencil"></i> Modifier
+                    </a>
+                                
+                    <a href="{% url 'supprimer_classe' classe.pk %}"
+                            class="btn btn-sm btn-danger ms-3">
+                            <i class="bi bi-trash "></i> Supprimer
+                    </a>
+                    
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">
+                Aucune classe enregistrée. 
+                <a href="/admin/eleves/classe/add/">Ajouter une classe</a>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
